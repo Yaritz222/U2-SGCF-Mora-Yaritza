@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGCF - Movimientos de Inventario | UTEQ</title>
+    <style>
+        :root {
+            --uteq-verde-oscuro: #0b3d24;
+            --uteq-verde-medio: #145a32;
+            --uteq-verde-claro: #1e8449;
+            --uteq-dorado: #d4ac0d;
+            --fondo: #f4f6f5;
+            --blanco: #ffffff;
+            --borde: #d5dbdb;
+            --texto: #1c2833;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--fondo); color: var(--texto); }
+        header {
+            background: linear-gradient(135deg, var(--uteq-verde-oscuro), var(--uteq-verde-medio));
+            color: var(--blanco);
+            padding: 22px 32px;
+            border-bottom: 4px solid var(--uteq-dorado);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .subtitulo-uteq {
+            font-size: 0.85rem;
+            color: #a9dfbf;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+        header h1 { font-size: 1.5rem; letter-spacing: 0.4px; }
+        header span { font-size: 0.9rem; opacity: 0.92; }
+        .contenedor { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
+        .alerta {
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .alerta-exito { background-color: #d4efdf; color: #145a32; border-left: 5px solid #1e8449; }
+        .alerta-error { background-color: #fadbd8; color: #78281f; border-left: 5px solid #c0392b; }
+        .tarjeta {
+            background: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 22px;
+            margin-bottom: 26px;
+            border-top: 4px solid var(--uteq-verde-oscuro);
+        }
+        .tarjeta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--borde);
+        }
+        .tarjeta-header h2 {
+            color: var(--uteq-verde-oscuro);
+            font-size: 1.18rem;
+            margin: 0;
+        }
+        .link-api {
+            color: var(--uteq-verde-claro);
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: underline;
+        }
+        .link-api:hover { color: var(--uteq-verde-oscuro); }
+        .resumen-tabla {
+            font-size: 0.92rem;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .campo { display: flex; flex-direction: column; }
+        .campo label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #2c3e50; }
+        .campo input, .campo select {
+            padding: 9px 11px;
+            border: 1px solid var(--borde);
+            border-radius: 5px;
+            font-size: 0.92rem;
+        }
+        .campo input:focus, .campo select:focus {
+            outline: none;
+            border-color: var(--uteq-verde-claro);
+        }
+        .acciones-form { margin-top: 16px; display: flex; justify-content: flex-end; }
+        .btn-guardar {
+            background-color: var(--uteq-verde-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-guardar:hover { background-color: var(--uteq-verde-claro); }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+        th {
+            background-color: var(--uteq-verde-oscuro);
+            color: var(--blanco);
+            text-align: left;
+            padding: 11px 10px;
+        }
+        td { padding: 10px; border-bottom: 1px solid var(--borde); }
+        tr:hover { background-color: #f0f7f3; }
+        .badge {
+            padding: 4px 9px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-entrada { background-color: #d4efdf; color: #145a32; }
+        .badge-salida { background-color: #fcf3cf; color: #7d6608; }
+        .btn-eliminar {
+            background-color: #c0392b;
+            color: var(--blanco);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+        .btn-eliminar:hover { background-color: #922b21; }
+        .nota-memoria {
+            margin-top: 14px;
+            font-size: 0.84rem;
+            color: #566573;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <span class="subtitulo-uteq">UTEQ · Bases de la Programación Web · Unidad 2</span>
+        <h1>SGCF — Sistema de Gestión de Movimientos de Inventario</h1>
+    </div>
+    <div>
+        <span>Sistema de Gestión Comercial y Facturación</span>
+    </div>
+</header>
+
+<div class="contenedor">
+
+    <div th:if="${mensajeExito}" class="alerta alerta-exito" th:text="${mensajeExito}"></div>
+    <div th:if="${mensajeError}" class="alerta alerta-error" th:text="${mensajeError}"></div>
+
+    <div class="tarjeta">
+        <div class="tarjeta-header">
+            <h2>Registrar Nuevo Movimiento de Inventario</h2>
+        </div>
+        <form th:action="@{/movimientos/registrar}" th:object="${movimientoForm}" method="post">
+            <div class="grid-form">
+                <div class="campo">
+                    <label>Código Movimiento *</label>
+                    <input type="text" th:field="*{codigoMovimiento}" placeholder="Ej: MOV-2026-003" required>
+                </div>
+                <div class="campo">
+                    <label>Código Producto *</label>
+                    <input type="text" th:field="*{codigoProducto}" placeholder="Ej: PROD-105" required>
+                </div>
+                <div class="campo">
+                    <label>Nombre Producto *</label>
+                    <input type="text" th:field="*{nombreProducto}" placeholder="Ej: Teclado Mecánico RGB" required>
+                </div>
+                <div class="campo">
+                    <label>Tipo de Movimiento *</label>
+                    <select th:field="*{tipoMovimiento}" required>
+                        <option value="ENTRADA">ENTRADA</option>
+                        <option value="SALIDA">SALIDA</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Cantidad *</label>
+                    <input type="number" th:field="*{cantidad}" min="1" placeholder="Ej: 10" required>
+                </div>
+                <div class="campo">
+                    <label>Costo Unitario ($) *</label>
+                    <input type="number" step="0.01" th:field="*{costoUnitario}" min="0.01" placeholder="Ej: 45.50" required>
+                </div>
+                <div class="campo">
+                    <label>Observación</label>
+                    <input type="text" th:field="*{observacion}" placeholder="Detalle opcional">
+                </div>
+            </div>
+            <div class="acciones-form">
+                <button type="submit" class="btn-guardar">Registrar Movimiento</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <div class="tarjeta-header">
+            <h2>Directorio de Movimientos Registrados</h2>
+            <a href="/api/movimientos" target="_blank" class="link-api">Consultar API JSON</a>
+        </div>
+
+        <div class="resumen-tabla">
+            <p><strong>Total de movimientos:</strong> <span th:text="${#lists.size(movimientos)}">0</span></p>
+            <p>Registra o modifica datos desde el formulario superior o desde Postman y actualiza esta página.</p>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código Mov.</th>
+                <th>Producto</th>
+                <th>Tipo</th>
+                <th>Cantidad</th>
+                <th>Costo Unit.</th>
+                <th>Valor Total</th>
+                <th>Fecha</th>
+                <th>Observación</th>
+                <th>Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(movimientos)}">
+                <td colspan="10" style="text-align: center; padding: 18px; color: #7f8c8d;">
+                    No existen movimientos registrados en memoria.
+                </td>
+            </tr>
+            <tr th:each="mov : ${movimientos}">
+                <td th:text="${mov.id}"></td>
+                <td><strong th:text="${mov.codigoMovimiento}"></strong></td>
+                <td th:text="${mov.codigoProducto + ' - ' + mov.nombreProducto}"></td>
+                <td>
+                        <span th:text="${mov.tipoMovimiento}"
+                              th:classappend="${mov.tipoMovimiento == 'ENTRADA'} ? 'badge badge-entrada' : 'badge badge-salida'">
+                        </span>
+                </td>
+                <td th:text="${mov.cantidad}"></td>
+                <td th:text="${'$ ' + #numbers.formatDecimal(mov.costoUnitario, 1, 2)}"></td>
+                <td><strong th:text="${'$ ' + #numbers.formatDecimal(mov.valorTotal, 1, 2)}"></strong></td>
+                <td th:text="${#temporals.format(mov.fechaMovimiento, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${mov.observacion}"></td>
+                <td>
+                    <form th:action="@{/movimientos/eliminar/{id}(id=${mov.id})}" method="post"
+                          onsubmit="return confirm('¿Eliminar este movimiento de inventario?');">
+                        <button type="submit" class="btn-eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p class="nota-memoria">
+            Almacenamiento temporal en memoria. Los registros se eliminan al reiniciar el servidor.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
