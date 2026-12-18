@@ -87,6 +87,13 @@ U2-SGCF-Mora-Yaritza/
 | `resources/templates/` | Aloja la plantilla Thymeleaf `movimientos.html`. |
 
 ---
+### 🏗️ Diagrama de Arquitectura
+
+<div align="center">
+
+<img width="810" height="806" alt="image" src="https://github.com/user-attachments/assets/e96c1b05-be90-413f-a89c-ce14b42b15e0" />
+
+</div>
 
 ## ✅ 3. Reglas de Negocio Implementadas
 
