@@ -1,0 +1,427 @@
+{
+  "info": {
+    "_postman_id": "7c148749-602f-46aa-9fc9-d9ca38ac0c6d",
+    "name": "U2_SGCF_Mora_Yaritza",
+    "description": "Colección de 10 pruebas REST (CRUD y manejo de errores) numeradas del 01 al 10 para el módulo de Movimientos de Inventario.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59377933",
+    "_collection_link": "https://go.postman.co/collection/59377933-7c148749-602f-46aa-9fc9-d9ca38ac0c6d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01. Registrar Movimiento (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201 Created\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMovimiento\": \"MOV-2026-003\",\n  \"codigoProducto\": \"PROD-003\",\n  \"nombreProducto\": \"Monitor LED 24 pulgadas\",\n  \"tipoMovimiento\": \"ENTRADA\",\n  \"cantidad\": 10,\n  \"costoUnitario\": 145.50,\n  \"observacion\": \"Compra de prueba para inventario\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02. Listar Todos los Movimientos (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03. Actualizar Movimiento ID 3 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMovimiento\": \"MOV-2026-003\",\n  \"codigoProducto\": \"PROD-003\",\n  \"nombreProducto\": \"Monitor LED 24 pulgadas FHD\",\n  \"tipoMovimiento\": \"ENTRADA\",\n  \"cantidad\": 15,\n  \"costoUnitario\": 140.00,\n  \"observacion\": \"Actualización de cantidad y costo\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos/3",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04. Error Duplicado (409 Conflict)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 409 Conflict\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMovimiento\": \"MOV-2026-003\",\n  \"codigoProducto\": \"PROD-003\",\n  \"nombreProducto\": \"Monitor LED 24 pulgadas\",\n  \"tipoMovimiento\": \"ENTRADA\",\n  \"cantidad\": 5,\n  \"costoUnitario\": 145.50,\n  \"observacion\": \"Intento de código duplicado\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05. Error Regla Negocio > 500 Salida (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400 Bad Request\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMovimiento\": \"MOV-2026-099\",\n  \"codigoProducto\": \"PROD-010\",\n  \"nombreProducto\": \"Cable UTP Cat6\",\n  \"tipoMovimiento\": \"SALIDA\",\n  \"cantidad\": 600,\n  \"costoUnitario\": 0.50,\n  \"observacion\": \"Prueba de límite máximo de salida\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06. Error ID No Encontrado (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404 Not Found\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos/99",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos",
+            "99"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07. Eliminar Movimiento ID 3 (204 No Content)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204 No Content\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos/3",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08. Consultar Movimiento ID 1 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09. Error Cantidad Negativa (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400 Bad Request\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMovimiento\": \"MOV-2026-098\",\n  \"codigoProducto\": \"PROD-011\",\n  \"nombreProducto\": \"Teclado Mecánico\",\n  \"tipoMovimiento\": \"ENTRADA\",\n  \"cantidad\": -5,\n  \"costoUnitario\": 45.00,\n  \"observacion\": \"Prueba de validación de cantidad negativa\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Error Eliminar ID Inexistente (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404 Not Found\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8080/api/movimientos/99",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "movimientos",
+            "99"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
