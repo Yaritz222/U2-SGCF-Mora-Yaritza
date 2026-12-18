@@ -7,7 +7,7 @@
 <br/>
 
 ![Java](https://img.shields.io/badge/Java-21-66BB6A?style=for-the-badge&labelColor=E8F5E9&logo=openjdk&logoColor=2E7D32)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.5-81C784?style=for-the-badge&labelColor=E8F5E9&logo=springboot&logoColor=2E7D32)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-81C784?style=for-the-badge&labelColor=E8F5E9&logo=springboot&logoColor=2E7D32)
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-Template%20Engine-A5D6A7?style=for-the-badge&labelColor=F1F8E9&logo=thymeleaf&logoColor=2E7D32)
 ![Postman](https://img.shields.io/badge/Postman-10%20Pruebas-4CAF50?style=for-the-badge&labelColor=E8F5E9&logo=postman&logoColor=2E7D32)
 ![Estado](https://img.shields.io/badge/Estado-Completado-388E3C?style=for-the-badge&labelColor=DCEDC8)
