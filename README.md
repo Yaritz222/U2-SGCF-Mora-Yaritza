@@ -223,7 +223,7 @@ El repositorio incluye la colección exportada: **`U2_SGCF_Mora_Yaritza.postman_
 | **POST — Registrar (`201 Created`)** |<img width="850" height="653" alt="image" src="https://github.com/user-attachments/assets/7b86aed7-b270-4a04-8cd4-4846febf7169" />|
 | **PUT — Actualizar (`200 OK`)** | <img width="896" height="725" alt="image" src="https://github.com/user-attachments/assets/3f1e681d-91ab-4ce3-80cd-b90f17137b29" />|
 | **DELETE — Eliminar (`204 No Content`)** |<img width="992" height="251" alt="image" src="https://github.com/user-attachments/assets/a3ecc43f-f9f0-43f9-a7e8-21c144e6bb41" />|
-| **Collection Runner (10 Pruebas)** | <img width="992" height="1036" alt="image" src="https://github.com/user-attachments/assets/64d13e06-cd3d-4d24-a0d5-0ace8bde3e9f" /> |
+| **Collection Runner (10 Pruebas)** | <img width="993" height="1153" alt="image" src="https://github.com/user-attachments/assets/03dea3d2-0fa8-4964-bf53-067a4d92ddb5" /> |
 
 ### Consola del Servidor (`AuditoriaFilter` y `TiempoInterceptor`)
 <div align="center">
