@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "7c148749-602f-46aa-9fc9-d9ca38ac0c6d",
-    "name": "SGCF - Movimientos de Inventario (10 Pruebas UTEQ)",
+    "name": "U2_SGCF_Mora_Yaritza",
     "description": "Colección de 10 pruebas REST (CRUD y manejo de errores) numeradas del 01 al 10 para el módulo de Movimientos de Inventario.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "59377933",
